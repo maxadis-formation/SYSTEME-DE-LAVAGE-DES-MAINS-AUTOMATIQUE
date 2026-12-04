@@ -2206,7 +2206,7 @@
                 <span class="section-tag">Démonstration Interactive</span>
                 <h2 class="section-title">Simulateur Ultrason HC-SR04 Live</h2>
                 <p style="margin-top: 0.5rem;">
-                    Déplacez les mains devant le capteur ultrason ou lancez un cycle automatique pour observer le calcul d'écho, la commutation du relais et l'écoulement d'eau fidèles à <code>SyLMAuto.ino</code>.
+                    Déplacez les mains devant le capteur ultrason ou lancez un cycle automatique pour observer le déclenchement sans contact de l'écoulement d'eau dès que les mains approchent à moins de <code>10 cm</code>.
                 </p>
             </div>
 
@@ -2230,38 +2230,11 @@
                         </div>
                     </div>
 
-                    <div>
-                        <div class="sim-row-head">
-                            <span class="sim-title-label">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--hygiene-emerald)" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
-                                Seuil Programmé (<code>SyLMAuto.ino</code>) :
-                            </span>
-                            <span id="seuilVal" class="sim-num-badge emerald">10.0 cm</span>
-                        </div>
-                        <input type="range" id="seuilSlider" min="5" max="25" value="10" step="0.5" aria-label="Seuil de détection en centimètres">
-                    </div>
-
                     <div class="sim-auto-bar">
                         <button type="button" id="btnAutoDemo" class="btn-demo-cycle" onclick="toggleAutoDemo()">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                             <span>Simuler un lavage complet</span>
                         </button>
-                        <span style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;">Cycle Arduino : 200 ms · Formule : <code>d = durée × 0.0343 / 2</code></span>
-                    </div>
-
-                    <div class="sim-metrics-grid">
-                        <div class="sim-metric-box">
-                            <div class="sim-metric-label">Durée Écho</div>
-                            <div id="echoMetric" class="sim-metric-value">1 283 µs</div>
-                        </div>
-                        <div class="sim-metric-box">
-                            <div class="sim-metric-label">Relais Pin 7</div>
-                            <div id="relayMetric" class="sim-metric-value">HIGH (OFF)</div>
-                        </div>
-                        <div class="sim-metric-box">
-                            <div class="sim-metric-label">Cycles Détectés</div>
-                            <div id="cyclesMetric" class="sim-metric-value">0</div>
-                        </div>
                     </div>
                 </div>
 
@@ -2341,10 +2314,6 @@
                     <div id="pumpStateBadge" class="pump-status-badge standby-state" role="status" aria-live="polite">
                         <span class="status-dot"></span>
                         <span>En Veille — Pompe OFF</span>
-                    </div>
-
-                    <div class="telemetry-tag" id="telemetryFeed">
-                        TRIG: 10 µs | ECHO: 1283 µs | d = 22.0 cm | Relais Pin 7: HIGH (OFF)
                     </div>
                 </div>
             </div>
@@ -2905,25 +2874,16 @@ void loop() {
 
         // Simulateur Ultrason HC-SR04 Live
         const distSlider = document.getElementById('distSlider');
-        const seuilSlider = document.getElementById('seuilSlider');
         const distVal = document.getElementById('distVal');
-        const seuilVal = document.getElementById('seuilVal');
-        const echoMetric = document.getElementById('echoMetric');
-        const relayMetric = document.getElementById('relayMetric');
-        const cyclesMetric = document.getElementById('cyclesMetric');
         const handGroup = document.getElementById('handGroup');
         const waterStream = document.getElementById('waterStream');
         const basinWater = document.getElementById('basinWater');
-        const seuilLine = document.getElementById('seuilLine');
-        const seuilLabelSvg = document.getElementById('seuilLabelSvg');
         const measureLine = document.getElementById('measureLine');
         const measureText = document.getElementById('measureText');
         const pumpStateBadge = document.getElementById('pumpStateBadge');
-        const telemetryFeed = document.getElementById('telemetryFeed');
         const btnAutoDemo = document.getElementById('btnAutoDemo');
 
-        let wasPumpOn = false;
-        let cycleCount = 0;
+        const SEUIL_CM = 10.0;
         let demoTimer = null;
 
         function cmToSvgX(cm) {
@@ -2934,33 +2894,15 @@ void loop() {
 
         function updateSimulator() {
             const rawDist = parseFloat(distSlider.value);
-            const seuil = parseFloat(seuilSlider.value);
             const isOutOfRange = rawDist >= 40;
-
             const effectiveDist = isOutOfRange ? 999.0 : rawDist;
-            const dureeUs = isOutOfRange ? 0 : Math.round((rawDist * 2) / 0.0343);
-            const isPumpOn = effectiveDist <= seuil;
+            const isPumpOn = effectiveDist <= SEUIL_CM;
 
-            if (isPumpOn && !wasPumpOn) {
-                cycleCount += 1;
-                cyclesMetric.textContent = String(cycleCount);
-            }
-            wasPumpOn = isPumpOn;
-
-            distVal.textContent = isOutOfRange ? 'Hors portée (999 cm)' : `${rawDist.toFixed(1)} cm`;
-            seuilVal.textContent = `${seuil.toFixed(1)} cm`;
-            echoMetric.textContent = isOutOfRange ? '0 µs (Timeout)' : `${dureeUs.toLocaleString('fr-FR')} µs`;
-            relayMetric.textContent = isPumpOn ? 'LOW (ON)' : 'HIGH (OFF)';
-            relayMetric.style.color = isPumpOn ? '#0369a1' : '#0f172a';
+            distVal.textContent = isOutOfRange ? 'Hors portée' : `${rawDist.toFixed(1)} cm`;
 
             // Mise à jour SVG
             const handX = cmToSvgX(rawDist);
-            const seuilX = cmToSvgX(seuil);
             handGroup.setAttribute('transform', `translate(${handX.toFixed(1)}, 134)`);
-            seuilLine.setAttribute('x1', seuilX.toFixed(1));
-            seuilLine.setAttribute('x2', seuilX.toFixed(1));
-            seuilLabelSvg.setAttribute('x', seuilX.toFixed(1));
-            seuilLabelSvg.textContent = `Seuil ${seuil.toFixed(1)} cm`;
 
             measureLine.setAttribute('x2', handX.toFixed(1));
             measureText.setAttribute('x', ((97 + handX) / 2).toFixed(1));
@@ -2971,13 +2913,11 @@ void loop() {
                 basinWater.setAttribute('opacity', '0.8');
                 pumpStateBadge.className = 'pump-status-badge active-state';
                 pumpStateBadge.innerHTML = '<span class="status-dot"></span><span>Écoulement Actif — Pompe ON</span>';
-                telemetryFeed.textContent = `TRIG: 10 µs | ECHO: ${dureeUs} µs | d = ${effectiveDist.toFixed(1)} cm | Relais Pin 7: LOW (ON)`;
             } else {
                 waterStream.classList.remove('water-stream-active');
                 basinWater.setAttribute('opacity', '0.32');
                 pumpStateBadge.className = 'pump-status-badge standby-state';
                 pumpStateBadge.innerHTML = '<span class="status-dot"></span><span>En Veille — Pompe OFF</span>';
-                telemetryFeed.textContent = `TRIG: 10 µs | ECHO: ${dureeUs} µs | d = ${effectiveDist.toFixed(1)} cm | Relais Pin 7: HIGH (OFF)`;
             }
         }
 
@@ -3025,7 +2965,6 @@ void loop() {
             stopAutoDemo();
             updateSimulator();
         });
-        seuilSlider.addEventListener('input', updateSimulator);
 
         // Copier le code Arduino
         function copyArduinoCode() {

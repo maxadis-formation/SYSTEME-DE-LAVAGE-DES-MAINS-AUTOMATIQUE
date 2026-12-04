@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://maxadis-sylmauto.vercel.app/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://maxadis-sylmauto.vercel.app/assets/maquette_finale.png</image:loc>
+      <image:title>Maquette finale SyLMAuto — Système de Lavage des Mains Automatique</image:title>
+      <image:caption>Système automatique de lavage des mains sans contact conçu par HOUNKPATIN Ange, HOUNBI Paulin et LOKONON Franck au Centre Max_Adis</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://maxadis-sylmauto.vercel.app/assets/logo.jpg</image:loc>
+      <image:title>Logo officiel Centre de Formation Max_Adis</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://maxadis-sylmauto.vercel.app/assets/arduino_uno.jpg</image:loc>
+      <image:title>Carte Arduino Uno — Unité centrale de commande SyLMAuto</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://maxadis-sylmauto.vercel.app/assets/capteur_hcsr04.jpg</image:loc>
+      <image:title>Capteur ultrason HC-SR04 pour détection des mains sans contact</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://maxadis-sylmauto.vercel.app/assets/module_relais.jpg</image:loc>
+      <image:title>Module relais 5V de commande de la pompe à eau</image:title>
+    </image:image>
+  </url>
+</urlset>

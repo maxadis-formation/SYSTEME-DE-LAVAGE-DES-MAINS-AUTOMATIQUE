@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maxadis-sylmauto.vercel.app/sitemap.xml

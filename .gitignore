@@ -1,0 +1,14 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+
+# Vercel deployment cache
+.vercel
+
+# Fichier source local original (archivé dans docs/)
+Franck SMA.doc

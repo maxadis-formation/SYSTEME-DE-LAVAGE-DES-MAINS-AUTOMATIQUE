@@ -1,0 +1,23 @@
+1- Nom du projet réalisé
+SyLMAuto — Système de Lavage des Mains Automatique (sans contact à base d'Arduino)
+
+2- Membres de l'équipe
+- HOUNKPATIN Ange
+- HOUNBI Paulin
+- LOKONON Franck
+
+3- Centre de formation
+Centre de Formation Professionnelle Max_Adis — Promotion 2026 (Porto-Novo, Bénin)
+
+4- Objectif général
+Concevoir et réaliser un système automatique de lavage des mains à base d'Arduino Uno,
+permettant de distribuer l'eau sans contact physique grâce à un capteur ultrason HC-SR04,
+un module relais 5V et une pompe à eau alimentée par pile 9V.
+
+5- Spécifications techniques clés
+- Microcontrôleur : Arduino Uno (ATmega328P)
+- Capteur : Ultrason HC-SR04 (TRIG = Pin 9, ECHO = Pin 10)
+- Commande puissance : Module relais 1 canal 5V (IN = Pin 7, logique inversée LOW = ON)
+- Seuil de détection programmé : distance <= 10 cm (timeout echo 30 000 µs)
+- Cycle de scrutation : 200 ms
+- Applications cibles : Établissements scolaires, centres de santé, administrations, restaurants, lieux publics

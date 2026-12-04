@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/logo.jpg" alt="Logo Max_Adis — SyLMAuto" width="160px" style="border-radius: 20px; box-shadow: 0 8px 20px rgba(0, 114, 206, 0.2);">
+  <img src="assets/logo.jpg" alt="Logo officiel SyLMAuto" width="160px" style="border-radius: 20px; box-shadow: 0 8px 20px rgba(0, 114, 206, 0.2);">
   <br/><br/>
   <h1>SyLMAuto — SYSTÈME DE LAVAGE DES MAINS AUTOMATIQUE</h1>
   <h3>Distribution d'eau sans contact par détection ultrasonique HC-SR04 et commande automatisée par Arduino Uno</h3>
